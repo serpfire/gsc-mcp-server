@@ -17,7 +17,7 @@ An MCP server that gives Claude direct access to your Google Search Console data
 ## Quick Start
 
 ```bash
-git clone https://github.com/theseocommunity/gsc-mcp-server.git
+git clone https://github.com/serpfire/gsc-mcp-server.git
 cd gsc-mcp-server
 npm install
 ```
