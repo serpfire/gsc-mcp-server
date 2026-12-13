@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "gsc": {
+      "type": "streamable-http",
+      "url": "https://gsc.seoloop.io/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://gsc.seoloop.io/authorize",
+            "tokenUrl": "https://gsc.seoloop.io/token",
+            "client": {
+              "mode": "dcr",
+              "registrationUrl": "https://gsc.seoloop.io/register"
+            }
+          }
+        }
+      }
+    }
+  }
+}

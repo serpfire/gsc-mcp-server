@@ -1,6 +1,6 @@
 # Building the GSC MCP Server
 
-A locally-hosted Model Context Protocol (MCP) server that connects Claude to the Google Search Console API, with local SQLite caching and built-in SEO analysis tools.
+Presented by SEOLoop. A Model Context Protocol (MCP) server, run locally over stdio or remotely on Cloudflare Workers, that connects Claude to the Google Search Console API, with local SQLite caching and built-in SEO analysis tools.
 
 **Repo:** https://github.com/serpfire/gsc-mcp-server
 
@@ -210,7 +210,7 @@ UNIQUE(site_url, cluster_id, query)
 
 ---
 
-## Tools Reference (26 tools)
+## Tools Reference (29 tools locally; core + generative AI tools on Cloudflare Workers)
 
 ### GSC API Passthrough
 
@@ -224,6 +224,9 @@ UNIQUE(site_url, cluster_id, query)
 | `get_sitemap` | Get sitemap details | 60 QPM |
 | `submit_sitemap` | Submit a new sitemap | 60 QPM |
 | `delete_sitemap` | Remove sitemap from tracking | 60 QPM |
+| `query_generative_ai_performance` | Generative AI (AI Overviews / AI Mode) clicks, impressions, CTR by date/page/country/device | 1200 QPM |
+| `compare_generative_ai_vs_overall` | AI vs. overall performance with AI share of clicks/impressions | 1200 QPM |
+| `get_generative_ai_overview` | AI totals, share, previous-period change, top pages, daily trend | 1200 QPM |
 | `sync_search_data` | Bulk fetch all GSC data into SQLite (paginated at 25K rows, incremental, force option) | 1200 QPM |
 | `switch_account` | Clear tokens and re-authenticate | — |
 

@@ -5,7 +5,8 @@ const LEVELS = Object.freeze({
   error: 3,
 });
 
-const currentLevel = LEVELS[process.env.GSC_LOG_LEVEL] ?? LEVELS.info;
+const env = typeof process !== "undefined" ? process.env ?? {} : {};
+const currentLevel = LEVELS[env.GSC_LOG_LEVEL] ?? LEVELS.info;
 
 function formatMessage(level, message, data) {
   const entry = {
@@ -19,7 +20,14 @@ function formatMessage(level, message, data) {
 
 function log(level, message, data) {
   if (LEVELS[level] < currentLevel) return;
-  process.stderr.write(formatMessage(level, message, data) + "\n");
+  const line = formatMessage(level, message, data);
+  // stdout carries the MCP protocol in stdio mode, so logs go to stderr.
+  // Cloudflare Workers have no process.stderr; console.error goes to Workers Logs.
+  if (typeof process !== "undefined" && process.stderr?.write) {
+    process.stderr.write(line + "\n");
+  } else {
+    console.error(line);
+  }
 }
 
 export const logger = Object.freeze({
