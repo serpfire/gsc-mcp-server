@@ -12,12 +12,14 @@
     // The URL MCP clients connect to. For local dev, override with
     // MCP_RESOURCE=http://localhost:8788/mcp in .dev.vars. Deployed value:
     // https://<worker-name>.<your-subdomain>.workers.dev/mcp (or your custom domain).
-    "MCP_RESOURCE": "https://gsc-mcp-server.noah-e06.workers.dev/mcp",
+    "MCP_RESOURCE": "https://gsc.seoloop.io/mcp",
     // Google scopes to request. Read-only by default; add
     // https://www.googleapis.com/auth/webmasters to allow submit/delete sitemap.
     "GSC_SCOPES": "https://www.googleapis.com/auth/webmasters.readonly"
   },
   // Secrets (wrangler secret put ...): GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, CONSENT_SECRET
+  // Custom domain; wrangler creates the DNS record and certificate on deploy.
+  "routes": [{ "pattern": "gsc.seoloop.io", "custom_domain": true }],
   "kv_namespaces": [
     {
       "binding": "OAUTH_KV",

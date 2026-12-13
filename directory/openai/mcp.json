@@ -2,16 +2,16 @@
   "mcpServers": {
     "gsc": {
       "type": "streamable-http",
-      "url": "https://gsc-mcp-server.noah-e06.workers.dev/mcp",
+      "url": "https://gsc.seoloop.io/mcp",
       "extensions": {
         "com.openai": {
           "auth": {
             "type": "oauth",
-            "authorizationUrl": "https://gsc-mcp-server.noah-e06.workers.dev/authorize",
-            "tokenUrl": "https://gsc-mcp-server.noah-e06.workers.dev/token",
+            "authorizationUrl": "https://gsc.seoloop.io/authorize",
+            "tokenUrl": "https://gsc.seoloop.io/token",
             "client": {
               "mode": "dcr",
-              "registrationUrl": "https://gsc-mcp-server.noah-e06.workers.dev/register"
+              "registrationUrl": "https://gsc.seoloop.io/register"
             }
           }
         }

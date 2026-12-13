@@ -15,10 +15,10 @@
     "search analytics"
   ],
   "mcpServers": "./mcp.json",
-  "websiteURL": "https://gsc-mcp-server.noah-e06.workers.dev/",
-  "supportURL": "https://gsc-mcp-server.noah-e06.workers.dev/support",
-  "privacyPolicyURL": "https://gsc-mcp-server.noah-e06.workers.dev/privacy",
-  "termsOfServiceURL": "https://gsc-mcp-server.noah-e06.workers.dev/terms",
+  "websiteURL": "https://gsc.seoloop.io/",
+  "supportURL": "https://gsc.seoloop.io/support",
+  "privacyPolicyURL": "https://gsc.seoloop.io/privacy",
+  "termsOfServiceURL": "https://gsc.seoloop.io/terms",
   "interface": {
     "displayName": "Search Console by SEOLoop",
     "shortDescription": "Your Google search data",
