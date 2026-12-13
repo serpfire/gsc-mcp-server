@@ -9,9 +9,10 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "vars": {
-    // The URL MCP clients connect to. After the first deploy, set this to
+    // The URL MCP clients connect to. For local dev, override with
+    // MCP_RESOURCE=http://localhost:8788/mcp in .dev.vars. Deployed value:
     // https://<worker-name>.<your-subdomain>.workers.dev/mcp (or your custom domain).
-    "MCP_RESOURCE": "http://localhost:8788/mcp",
+    "MCP_RESOURCE": "https://gsc-mcp-server.noah-e06.workers.dev/mcp",
     // Google scopes to request. Read-only by default; add
     // https://www.googleapis.com/auth/webmasters to allow submit/delete sitemap.
     "GSC_SCOPES": "https://www.googleapis.com/auth/webmasters.readonly"
@@ -20,7 +21,7 @@
   "kv_namespaces": [
     {
       "binding": "OAUTH_KV",
-      "id": "<run: npx wrangler kv namespace create OAUTH_KV>"
+      "id": "cb49e495a7394a529a8ddcbd19e6ba57"
     }
   ],
   "observability": { "enabled": true },
