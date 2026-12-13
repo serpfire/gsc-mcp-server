@@ -1,6 +1,13 @@
 # Google Search Console MCP Server
 
+**Presented by SEOLoop**
+
 An MCP server that gives Claude direct access to your Google Search Console data — search performance, URL indexation, sitemaps, and built-in SEO analysis tools including trending queries, cannibalization detection, traffic drop diagnostics, and automated query/page grouping.
+
+Run it two ways:
+
+- **Remote, on Cloudflare Workers**: one URL your team adds to Claude, with Google sign-in. See [Deploy to Cloudflare Workers](#deploy-to-cloudflare-workers-remote-mcp).
+- **Local, over stdio**: the full tool set, including the SQLite-backed analysis tools. See [Quick Start](#quick-start).
 
 ## Prerequisites
 
@@ -78,7 +85,70 @@ For automation or server-to-server use:
 }
 ```
 
+## Deploy to Cloudflare Workers (remote MCP)
+
+The Worker serves the MCP endpoint at `/mcp` (Streamable HTTP) and acts as the OAuth server for MCP clients. Users sign in with Google; their Google tokens are stored encrypted in the OAuth grant and refreshed automatically.
+
+The remote server includes the core GSC tools and the generative AI tools. The SQLite-backed analysis, sync and grouping tools stay local-only for now, because they rely on a local database with a custom `REGEXP` function.
+
+### 1. Create a Google OAuth client
+
+1. In [Google Cloud Console](https://console.cloud.google.com/apis/credentials), enable the **Google Search Console API**.
+2. Create an OAuth 2.0 Client ID of type **Web application**.
+3. Add authorized redirect URIs: `https://<worker-name>.<your-subdomain>.workers.dev/callback` (and `http://localhost:8788/callback` for local testing).
+4. If the consent screen is in "Testing", add the Google accounts that will sign in as test users.
+
+### 2. Configure and deploy
+
+```bash
+npm install
+npx wrangler login
+npx wrangler kv namespace create OAUTH_KV      # paste the id into wrangler.jsonc
+npx wrangler secret put GOOGLE_CLIENT_ID
+npx wrangler secret put GOOGLE_CLIENT_SECRET
+npx wrangler secret put CONSENT_SECRET         # any random string, 32+ characters
+npm run deploy
+```
+
+Then set `MCP_RESOURCE` in `wrangler.jsonc` to your deployed URL plus `/mcp` (for example `https://gsc-mcp-server.example.workers.dev/mcp`) and run `npm run deploy` again. Every token is bound to this URL.
+
+| Setting | Where | Description |
+|---------|-------|-------------|
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Secret | Google OAuth client (Web application) |
+| `CONSENT_SECRET` | Secret | Signs the cookie that remembers approved MCP clients |
+| `MCP_RESOURCE` | `vars` | Public MCP URL, ending in `/mcp` |
+| `GSC_SCOPES` | `vars` | Google scopes. Default read-only; add `https://www.googleapis.com/auth/webmasters` to allow sitemap submit/delete |
+| `HOSTED_DOMAIN` | `vars` (optional) | Restrict Google sign-in to one Google Workspace domain |
+| `OAUTH_KV` | KV binding | OAuth clients, grants and tokens |
+
+### 3. Connect
+
+Add `https://<your-worker>/mcp` as a custom connector in Claude (Settings → Connectors), or:
+
+```bash
+claude mcp add --transport http gsc https://<your-worker>/mcp
+```
+
+### Local testing
+
+```bash
+cp .dev.vars.example .dev.vars   # fill in the Google client and a consent secret
+npm run dev:worker               # http://localhost:8788/mcp
+```
+
 ## Tools
+
+### Generative AI Performance (AI Overviews, AI Mode)
+
+Uses the Search Console API's `scope: "generativeAi"` option, [released 2026-12-09](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms). Data starts on 2026-05-18, supports `web`, `webMultimodal` and `discover`, and has no query-level breakdown or average position.
+
+| Tool | Description |
+|------|-------------|
+| `query_generative_ai_performance` | AI feature clicks, impressions and CTR, grouped by date, page, country or device |
+| `compare_generative_ai_vs_overall` | AI vs. overall performance for the same period, with AI's share of clicks and impressions |
+| `get_generative_ai_overview` | Totals, AI share, change vs. previous period, top pages and daily trend in one call |
+
+`query_search_analytics` also accepts `scope` (`overall` or `generativeAi`) and the `webMultimodal` search type. `list_sites` returns platform properties (YouTube, Instagram, TikTok, X) as well.
 
 ### Core GSC Tools
 
@@ -92,6 +162,7 @@ For automation or server-to-server use:
 | `get_sitemap` | Get sitemap details |
 | `submit_sitemap` | Submit a new sitemap |
 | `delete_sitemap` | Remove a sitemap from GSC |
+| `whoami` | Show the signed-in Google account (remote server only) |
 | `switch_account` | Re-authenticate with a different Google account (OAuth only) |
 
 ### Data Sync
@@ -162,6 +233,12 @@ For automation or server-to-server use:
 src/
 ├── index.js                          # Entry: auth -> client -> db -> server -> stdio
 ├── server.js                         # McpServer factory
+├── brand.js                          # Server name, title, "presented by SEOLoop" branding
+├── worker/                           # Cloudflare Workers remote MCP
+│   ├── index.js                      # OAuthProvider wiring (entry in wrangler.jsonc)
+│   ├── google-auth.js                # Consent page, Google sign-in, token refresh
+│   ├── mcp.js                        # Per-request McpServer with the user's Google token
+│   └── pages.js                      # Landing, consent and error pages
 ├── auth/
 │   ├── index.js                      # Auth factory (auto-detects mode from env)
 │   ├── service-account.js            # Service account key file auth
@@ -169,7 +246,9 @@ src/
 │   ├── token-store.js                # ~/.gsc-mcp/tokens.json
 │   └── setup.js                      # Standalone setup script
 ├── gsc/                              # Pure GSC API wrappers (no MCP knowledge)
-│   ├── client.js
+│   ├── client.js                     # googleapis client (local)
+│   ├── fetch-client.js               # fetch-based client with the same shape (Workers)
+│   ├── generative-ai.js              # AI Overviews / AI Mode performance
 │   ├── sites.js
 │   ├── search-analytics.js
 │   ├── sitemaps.js
@@ -199,6 +278,7 @@ src/
 ├── tools/
 │   ├── definitions.js                # Core GSC tools (declarative)
 │   ├── analysis-definitions.js       # Analysis tools (declarative)
+│   ├── register.js                   # Registers core tools on SDK v1 (stdio) or v2 (Workers)
 │   ├── middleware.js                  # Rate limiting + error handling wrapper
 │   ├── auth.js                       # switch_account tool
 │   └── index.js                      # Registration loop
@@ -228,6 +308,12 @@ Two-layer separation: `gsc/` knows nothing about MCP. `tools/` knows nothing abo
 | `GSC_TOKEN_PATH` | No | `~/.gsc-mcp/tokens.json` | Custom token storage path |
 | `GSC_DB_PATH` | No | `~/.gsc-mcp/data.db` | Custom SQLite database path |
 
+## Tests
+
+```bash
+npm test
+```
+
 ## Debugging
 
 Launch the [MCP Inspector](https://github.com/modelcontextprotocol/inspector) for interactive testing:
@@ -240,3 +326,7 @@ npm run inspect
 > ```bash
 > npx @modelcontextprotocol/inspector node src/index.js
 > ```
+
+---
+
+Presented by SEOLoop.

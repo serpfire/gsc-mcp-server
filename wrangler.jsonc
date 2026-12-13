@@ -1,0 +1,28 @@
+/**
+ * Cloudflare Workers config for the remote GSC MCP server (presented by SEOLoop).
+ * Setup steps: see "Deploy to Cloudflare Workers" in README.md.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gsc-mcp-server",
+  "main": "src/worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "vars": {
+    // The URL MCP clients connect to. After the first deploy, set this to
+    // https://<worker-name>.<your-subdomain>.workers.dev/mcp (or your custom domain).
+    "MCP_RESOURCE": "http://localhost:8788/mcp",
+    // Google scopes to request. Read-only by default; add
+    // https://www.googleapis.com/auth/webmasters to allow submit/delete sitemap.
+    "GSC_SCOPES": "https://www.googleapis.com/auth/webmasters.readonly"
+  },
+  // Secrets (wrangler secret put ...): GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, CONSENT_SECRET
+  "kv_namespaces": [
+    {
+      "binding": "OAUTH_KV",
+      "id": "<run: npx wrangler kv namespace create OAUTH_KV>"
+    }
+  ],
+  "observability": { "enabled": true },
+  "dev": { "port": 8788 }
+}

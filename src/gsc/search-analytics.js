@@ -21,6 +21,7 @@ export async function querySearchAnalytics(client, params) {
     dimensions,
     filters,
     searchType,
+    scope,
     aggregationType,
     rowLimit = 1000,
     startRow = 0,
@@ -38,6 +39,7 @@ export async function querySearchAnalytics(client, params) {
           dimensionFilterGroups: buildFilterGroups(filters),
         }),
         ...(searchType && { type: searchType }),
+        ...(scope && { scope }),
         ...(aggregationType && { aggregationType }),
         ...(dataState && { dataState }),
         rowLimit,
@@ -47,6 +49,7 @@ export async function querySearchAnalytics(client, params) {
     return {
       rows: data.rows ?? [],
       responseAggregationType: data.responseAggregationType,
+      ...(data.metadata && { metadata: data.metadata }),
     };
   } catch (error) {
     throw normalizeGoogleError(error);

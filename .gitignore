@@ -27,3 +27,7 @@ Thumbs.db
 # Build output
 dist/
 coverage/
+
+# Cloudflare Workers
+.dev.vars
+.wrangler/

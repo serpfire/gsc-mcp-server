@@ -1,0 +1,6 @@
+# Local secrets for `npm run dev:worker`. Copy to .dev.vars (git-ignored).
+# Google OAuth client (type: Web application) with redirect URI http://localhost:8788/callback
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+# Any random string of 32+ characters; remembers which MCP clients a browser already approved.
+CONSENT_SECRET=
