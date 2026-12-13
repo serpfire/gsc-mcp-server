@@ -9,7 +9,7 @@
  * refreshes them whenever the MCP client refreshes its own token.
  */
 import { AuthorizationError, OAuthError, authorizationErrorRedirect } from "@cloudflare/workers-oauth-provider";
-import { consentPage, errorPage, landingPage } from "./pages.js";
+import { consentPage, docsPage, errorPage, landingPage, privacyPage, supportPage, termsPage } from "./pages.js";
 import { GSC_SCOPES } from "../utils/constants.js";
 
 const GOOGLE_AUTHORIZE_URL = "https://accounts.google.com/o/oauth2/v2/auth";
@@ -183,8 +183,25 @@ export const authHandler = {
       if (url.pathname === "/authorize" && request.method === "GET") return await handleAuthorizeGet(request, env);
       if (url.pathname === "/authorize" && request.method === "POST") return await handleAuthorizePost(request, env);
       if (url.pathname === "/callback" && request.method === "GET") return await handleCallback(request, env);
-      if (url.pathname === "/" && request.method === "GET") {
-        return html(landingPage(new URL("/mcp", request.url).href));
+      if (request.method === "GET") {
+        const mcpUrl = new URL("/mcp", request.url).href;
+        switch (url.pathname) {
+          case "/":
+            return html(landingPage(mcpUrl));
+          case "/docs":
+            return html(docsPage(mcpUrl));
+          case "/privacy":
+            return html(privacyPage());
+          case "/terms":
+            return html(termsPage());
+          case "/support":
+            return html(supportPage());
+          case "/.well-known/openai-apps-challenge":
+            // Domain verification token from the OpenAI platform (set OPENAI_APPS_CHALLENGE).
+            return env.OPENAI_APPS_CHALLENGE
+              ? new Response(env.OPENAI_APPS_CHALLENGE.trim(), { headers: { "Content-Type": "text/plain" } })
+              : new Response("Not found", { status: 404 });
+        }
       }
       return new Response("Not found", { status: 404 });
     } catch (error) {

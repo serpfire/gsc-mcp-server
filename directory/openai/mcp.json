@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "gsc": {
+      "type": "streamable-http",
+      "url": "https://gsc-mcp-server.noah-e06.workers.dev/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://gsc-mcp-server.noah-e06.workers.dev/authorize",
+            "tokenUrl": "https://gsc-mcp-server.noah-e06.workers.dev/token",
+            "client": {
+              "mode": "dcr",
+              "registrationUrl": "https://gsc-mcp-server.noah-e06.workers.dev/register"
+            }
+          }
+        }
+      }
+    }
+  }
+}

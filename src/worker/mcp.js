@@ -2,7 +2,7 @@ import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
 import { createFetchGscClient } from "../gsc/fetch-client.js";
 import { registerCoreTools, addTool } from "../tools/register.js";
 import { listSites } from "../gsc/sites.js";
-import { serverInfo, SERVER_INSTRUCTIONS, BRAND } from "../brand.js";
+import { serverInfo, SERVER_INSTRUCTIONS } from "../brand.js";
 import { GscError } from "../utils/errors.js";
 
 function propsFrom(ctx) {
@@ -30,7 +30,7 @@ function createWorkerServer(ctx) {
   addTool(
     server,
     "whoami",
-    `Show which Google account this ${BRAND.productName} (presented by ${BRAND.presentedBy}) is signed in with.`,
+    "Show which Google account this server is signed in with.",
     undefined,
     async () => ({
       content: [{ type: "text", text: JSON.stringify({ email: props.email ?? null, name: props.name ?? null }, null, 2) }],

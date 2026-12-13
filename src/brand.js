@@ -9,6 +9,9 @@ export const BRAND = Object.freeze({
   presentedBy: "SEOLoop",
   // Set to SEOLoop's public website to link it from the landing and consent pages.
   presentedByUrl: "",
+  // Legal entity and contact shown on the privacy, terms and support pages.
+  companyName: "SEOLoop",
+  supportEmail: "",
   version: "1.1.0",
 });
 

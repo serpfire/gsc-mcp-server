@@ -47,6 +47,14 @@ test("worker MCP server lists branded info and generative AI tools, and calls th
     assert.ok(names.includes(name), `missing tool ${name}`);
   }
 
+  for (const tool of list.result.tools) {
+    assert.ok(tool.annotations?.title, `${tool.name} has no title`);
+    assert.equal(typeof tool.annotations.readOnlyHint, "boolean", `${tool.name} has no readOnlyHint`);
+    assert.doesNotMatch(tool.description, /SEOLoop/, `${tool.name} description promotes a brand`);
+  }
+  const del = list.result.tools.find((tool) => tool.name === "delete_sitemap");
+  assert.equal(del.annotations.destructiveHint, true);
+
   const call = await rpc("tools/call", {
     name: "query_generative_ai_performance",
     arguments: { siteUrl: "sc-domain:example.com", startDate: "2026-11-01", endDate: "2026-11-30", dimensions: ["page"] },
