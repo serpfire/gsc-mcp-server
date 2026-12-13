@@ -9,7 +9,7 @@ Submit at https://claude.ai/directory/manage → Submit new → MCP connector.
 - **Categories:** Marketing, Analytics
 - **Documentation URL:** https://gsc-mcp-server.noah-e06.workers.dev/docs
 - **Privacy policy URL:** https://gsc-mcp-server.noah-e06.workers.dev/privacy
-- **Support contact:** TODO (support email)
+- **Support contact:** hello@seoloop.io
 - **Icon:** PNG or JPEG, 64–128 px, under 10 KB (TODO: SEOLoop logo)
 - **Use cases:** SEO reporting, AI search visibility tracking, indexing checks. Users need a Google account with Search Console access. Reads data; can write only sitemaps if write scope is enabled (off by default).
 - **Authentication:** OAuth 2.0, required. Dynamic client registration; no client to enter in the portal.

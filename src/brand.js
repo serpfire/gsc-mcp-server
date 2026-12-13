@@ -8,10 +8,10 @@ export const BRAND = Object.freeze({
   productName: "Google Search Console MCP Server",
   presentedBy: "SEOLoop",
   // Set to SEOLoop's public website to link it from the landing and consent pages.
-  presentedByUrl: "",
+  presentedByUrl: "https://seoloop.io",
   // Legal entity and contact shown on the privacy, terms and support pages.
   companyName: "SEOLoop",
-  supportEmail: "",
+  supportEmail: "hello@seoloop.io",
   version: "1.1.0",
 });
 

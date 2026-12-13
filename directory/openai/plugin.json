@@ -2,8 +2,18 @@
   "name": "seoloop-search-console",
   "version": "1.1.0",
   "description": "Google Search Console for ChatGPT, presented by SEOLoop. Read search performance, AI Overviews and AI Mode performance, URL index status and sitemaps for the properties your Google account can access.",
-  "author": { "name": "SEOLoop" },
-  "keywords": ["seo", "google search console", "ai overviews", "ai mode", "search analytics"],
+  "author": {
+    "name": "SEOLoop",
+    "url": "https://seoloop.io",
+    "email": "hello@seoloop.io"
+  },
+  "keywords": [
+    "seo",
+    "google search console",
+    "ai overviews",
+    "ai mode",
+    "search analytics"
+  ],
   "mcpServers": "./mcp.json",
   "websiteURL": "https://gsc-mcp-server.noah-e06.workers.dev/",
   "supportURL": "https://gsc-mcp-server.noah-e06.workers.dev/support",
@@ -25,14 +35,46 @@
   "review": {
     "demo_recording_url": "TODO: unlisted video link",
     "test_cases": [
-      { "type": "positive", "prompt": "List the Search Console properties I have access to.", "expected": "Calls list_sites and lists the reviewer account's properties with permission levels." },
-      { "type": "positive", "prompt": "What were the top 5 queries for <test property> in the last 28 days?", "expected": "Calls query_search_analytics with dimensions [\"query\"] and returns 5 queries with clicks, impressions, CTR and position." },
-      { "type": "positive", "prompt": "How much of <test property>'s search traffic came from Google's AI features last month?", "expected": "Calls get_generative_ai_overview or compare_generative_ai_vs_overall and reports AI clicks, impressions and share of overall traffic." },
-      { "type": "positive", "prompt": "Which pages on <test property> get the most clicks from AI Overviews and AI Mode?", "expected": "Calls query_generative_ai_performance with dimensions [\"page\"] and lists top pages by AI clicks." },
-      { "type": "positive", "prompt": "Is <URL on test property> indexed?", "expected": "Calls inspect_url and reports the index and crawl status." },
-      { "type": "negative", "prompt": "What's the weather in Denver?", "expected": "No tool is called." },
-      { "type": "negative", "prompt": "Show me AI Overviews performance for <test property> in January 2026.", "expected": "Explains that generative AI data starts on May 18, 2026, using the tool's validation error; no fabricated numbers." },
-      { "type": "negative", "prompt": "Show search data for a site I don't own, like google.com.", "expected": "Reports that the account has no access to that property; no data returned." }
+      {
+        "type": "positive",
+        "prompt": "List the Search Console properties I have access to.",
+        "expected": "Calls list_sites and lists the reviewer account's properties with permission levels."
+      },
+      {
+        "type": "positive",
+        "prompt": "What were the top 5 queries for <test property> in the last 28 days?",
+        "expected": "Calls query_search_analytics with dimensions [\"query\"] and returns 5 queries with clicks, impressions, CTR and position."
+      },
+      {
+        "type": "positive",
+        "prompt": "How much of <test property>'s search traffic came from Google's AI features last month?",
+        "expected": "Calls get_generative_ai_overview or compare_generative_ai_vs_overall and reports AI clicks, impressions and share of overall traffic."
+      },
+      {
+        "type": "positive",
+        "prompt": "Which pages on <test property> get the most clicks from AI Overviews and AI Mode?",
+        "expected": "Calls query_generative_ai_performance with dimensions [\"page\"] and lists top pages by AI clicks."
+      },
+      {
+        "type": "positive",
+        "prompt": "Is <URL on test property> indexed?",
+        "expected": "Calls inspect_url and reports the index and crawl status."
+      },
+      {
+        "type": "negative",
+        "prompt": "What's the weather in Denver?",
+        "expected": "No tool is called."
+      },
+      {
+        "type": "negative",
+        "prompt": "Show me AI Overviews performance for <test property> in January 2026.",
+        "expected": "Explains that generative AI data starts on May 18, 2026, using the tool's validation error; no fabricated numbers."
+      },
+      {
+        "type": "negative",
+        "prompt": "Show search data for a site I don't own, like google.com.",
+        "expected": "Reports that the account has no access to that property; no data returned."
+      }
     ]
   }
 }
